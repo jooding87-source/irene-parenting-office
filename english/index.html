@@ -426,12 +426,12 @@
 
   /* ---------- speech ---------- */
   var voices = [];
-  var hasTTS = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+  var hasTTS = !!(window.speechSynthesis && window.SpeechSynthesisUtterance && typeof window.speechSynthesis.speak === "function");
   function refreshVoices(){ if(hasTTS){ try { voices = window.speechSynthesis.getVoices() || []; } catch(e){ voices = []; } } }
   refreshVoices();
   if(hasTTS){ try { window.speechSynthesis.addEventListener("voiceschanged", refreshVoices); } catch(e){} }
   function speak(text, btn){
-    if(!hasTTS){ toast("이 기기에서는 🔊 듣기를 지원하지 않아요. 아이폰은 무음 모드를 해제하고 다시 눌러 주세요."); return; }
+    if(!hasTTS){ toast("이 브라우저에서는 🔊 듣기를 지원하지 않아요. 사파리나 크롬에서 열어 주세요."); return; }
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
@@ -448,7 +448,7 @@
       window.speechSynthesis.speak(u);
     } catch(e){
       if(btn) btn.classList.remove("speaking");
-      toast("발음을 재생하지 못했어요. 잠시 후 다시 눌러 주세요.");
+      toast("발음을 재생하지 못했어요. 무음 모드를 끄고 다시 눌러 주세요.");
     }
   }
 
